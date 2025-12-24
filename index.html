@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rub Clean - Serviços de Limpeza Profissional</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        :root {
+            --primary-blue: #1e88e5;
+            --primary-green: #26a69a;
+            --dark-blue: #1565c0;
+            --light-blue: #e3f2fd;
+            --white: #ffffff;
+            --gray: #f5f5f5;
+            --text-dark: #333;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .logo-placeholder {
+            width: 80px;
+            height: 80px;
+            background: var(--white);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 3px solid var(--primary-green);
+            overflow: hidden;
+        }
+
+        .logo-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .logo-text {
+            color: var(--white);
+            font-size: 1.8rem;
+            font-weight: bold;
+            letter-spacing: 1px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.8;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+            color: var(--white);
+            padding: 150px 2rem 100px;
+            text-align: center;
+            margin-top: 80px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            animation: fadeInUp 1s ease 0.2s;
+            animation-fill-mode: both;
+        }
+
+        .btn-whatsapp {
+            background: #25D366;
+            color: var(--white);
+            padding: 1.2rem 3rem;
+            font-size: 1.3rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: bold;
+            box-shadow: 0 5px 20px rgba(37, 211, 102, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeInUp 1s ease 0.4s;
+            animation-fill-mode: both;
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.6);
+        }
+
+        .whatsapp-icon {
+            width: 30px;
+            height: 30px;
+        }
+
+        /* Services Section */
+        .services {
+            padding: 80px 2rem;
+            background: var(--gray);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--dark-blue);
+            margin-bottom: 3rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* About Section */
+        .about {
+            padding: 80px 2rem;
+            background: var(--white);
+        }
+
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 1.5rem;
+            line-height: 1.8;
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .feature {
+            text-align: center;
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-green);
+            margin-bottom: 0.5rem;
+        }
+
+        .feature h4 {
+            color: var(--dark-blue);
+            font-size: 1.2rem;
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 80px 2rem;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-green));
+            color: var(--white);
+            text-align: center;
+        }
+
+        .contact h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .contact p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #1a237e;
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* WhatsApp Floating Button */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 40px;
+            right: 40px;
+            background-color: #25D366;
+            color: var(--white);
+            border-radius: 50%;
+            text-align: center;
+            font-size: 30px;
+            box-shadow: 2px 2px 15px rgba(0,0,0,0.3);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s;
+            text-decoration: none;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            .btn-whatsapp {
+                padding: 1rem 2rem;
+                font-size: 1.1rem;
+            }
+
+            .features {
+                flex-direction: column;
+                gap: 2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo-container">
+                <div class="logo-placeholder">
+                    <img src="asset/icon.jpeg" alt="Rub Clean Logo">
+                </div>
+                <div class="logo-text">Rub Clean</div>
+            </div>
+            <ul>
+                <li><a href="#home">Início</a></li>
+                <li><a href="#services">Serviços</a></li>
+                <li><a href="#about">Sobre</a></li>
+                <li><a href="#contact">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1>16 Anos de Excelência em Limpeza</h1>
+        <p>Especialistas em Limpeza Pós-Obra e Escritórios</p>
+        <a href="https://wa.me/5548999720290?text=Olá! Gostaria de solicitar um orçamento para serviços de limpeza." class="btn-whatsapp" target="_blank">
+            <svg class="whatsapp-icon" viewBox="0 0 32 32" fill="currentColor">
+                <path d="M16 0c-8.837 0-16 7.163-16 16 0 2.825 0.737 5.607 2.137 8.048l-2.137 7.952 8.188-2.113c2.35 1.288 5.013 1.963 7.812 1.963 8.837 0 16-7.163 16-16s-7.163-16-16-16zM16 29.25c-2.444 0-4.838-0.662-6.912-1.912l-0.512-0.3-5.037 1.3 1.325-4.912-0.35-0.538c-1.375-2.138-2.1-4.6-2.1-7.138 0-7.313 5.95-13.263 13.263-13.263s13.263 5.95 13.263 13.263-5.95 13.5-13.263 13.5zM23.537 19.488c-0.4-0.2-2.363-1.163-2.737-1.3-0.363-0.125-0.625-0.188-0.888 0.2-0.263 0.4-1 1.3-1.238 1.563-0.225 0.263-0.463 0.3-0.863 0.1-0.4-0.2-1.688-0.625-3.213-1.988-1.188-1.063-1.988-2.375-2.213-2.775-0.225-0.4-0.025-0.613 0.175-0.813 0.188-0.188 0.4-0.488 0.6-0.738 0.2-0.238 0.263-0.413 0.4-0.688 0.138-0.263 0.063-0.5-0.025-0.7-0.088-0.2-0.888-2.138-1.213-2.925-0.325-0.775-0.65-0.663-0.888-0.675-0.225-0.013-0.488-0.013-0.75-0.013s-0.7 0.1-1.063 0.5c-0.363 0.4-1.387 1.35-1.387 3.288s1.425 3.813 1.625 4.075c0.2 0.263 2.8 4.275 6.787 5.988 0.95 0.413 1.688 0.65 2.263 0.838 0.95 0.3 1.813 0.263 2.5 0.163 0.763-0.113 2.363-0.963 2.7-1.9 0.338-0.925 0.338-1.725 0.238-1.9-0.1-0.188-0.363-0.275-0.763-0.475z"/>
+            </svg>
+            Solicitar Orçamento pelo WhatsApp
+        </a>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="services">
+        <div class="container">
+            <h2 class="section-title">Nossos Serviços Especializados</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🏗️</div>
+                    <h3>Limpeza Pós-Obra</h3>
+                    <p>Remoção completa de resíduos, entulhos e sujeira após reformas e construções. Deixamos seu imóvel pronto para uso.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🏢</div>
+                    <h3>Limpeza de Escritórios</h3>
+                    <p>Mantenha seu ambiente corporativo sempre limpo, organizado e profissional com nossa equipe especializada.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🧹</div>
+                    <h3>Limpeza Pesada</h3>
+                    <p>Remoção de sujeira pesada, restos de argamassa, cimento e outros materiais de construção.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🪟</div>
+                    <h3>Limpeza de Vidros</h3>
+                    <p>Vidros, janelas e fachadas cristalinos com técnicas e equipamentos profissionais.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">✨</div>
+                    <h3>Polimento e Acabamento</h3>
+                    <p>Polimento de pisos, lustração e acabamento fino para deixar seu ambiente impecável.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🔧</div>
+                    <h3>Manutenção Periódica</h3>
+                    <p>Contratos de manutenção para manter seu escritório sempre limpo e bem cuidado.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">Por Que Escolher a Rub Clean?</h2>
+            <div class="about-content">
+                <p>Com mais de 16 anos de experiência no mercado, somos referência em limpeza pós-obra e de escritórios.</p>
+                <p>Nossa equipe altamente treinada e especializada garante resultados impecáveis, transformando ambientes recém-construídos ou reformados em espaços prontos para uso.</p>
+                
+                <div class="features">
+                    <div class="feature">
+                        <div class="feature-icon">✓</div>
+                        <h4>16 Anos de Experiência</h4>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">✓</div>
+                        <h4>Equipe Especializada</h4>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">✓</div>
+                        <h4>Equipamentos Profissionais</h4>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">✓</div>
+                        <h4>Resultados Garantidos</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2>Entre em Contato</h2>
+            <p>Estamos prontos para atender você!</p>
+            <a href="https://wa.me/5548999720290?text=Olá! Gostaria de solicitar um orçamento para serviços de limpeza." class="btn-whatsapp" target="_blank">
+                <svg class="whatsapp-icon" viewBox="0 0 32 32" fill="currentColor">
+                    <path d="M16 0c-8.837 0-16 7.163-16 16 0 2.825 0.737 5.607 2.137 8.048l-2.137 7.952 8.188-2.113c2.35 1.288 5.013 1.963 7.812 1.963 8.837 0 16-7.163 16-16s-7.163-16-16-16zM16 29.25c-2.444 0-4.838-0.662-6.912-1.912l-0.512-0.3-5.037 1.3 1.325-4.912-0.35-0.538c-1.375-2.138-2.1-4.6-2.1-7.138 0-7.313 5.95-13.263 13.263-13.263s13.263 5.95 13.263 13.263-5.95 13.5-13.263 13.5zM23.537 19.488c-0.4-0.2-2.363-1.163-2.737-1.3-0.363-0.125-0.625-0.188-0.888 0.2-0.263 0.4-1 1.3-1.238 1.563-0.225 0.263-0.463 0.3-0.863 0.1-0.4-0.2-1.688-0.625-3.213-1.988-1.188-1.063-1.988-2.375-2.213-2.775-0.225-0.4-0.025-0.613 0.175-0.813 0.188-0.188 0.4-0.488 0.6-0.738 0.2-0.238 0.263-0.413 0.4-0.688 0.138-0.263 0.063-0.5-0.025-0.7-0.088-0.2-0.888-2.138-1.213-2.925-0.325-0.775-0.65-0.663-0.888-0.675-0.225-0.013-0.488-0.013-0.75-0.013s-0.7 0.1-1.063 0.5c-0.363 0.4-1.387 1.35-1.387 3.288s1.425 3.813 1.625 4.075c0.2 0.263 2.8 4.275 6.787 5.988 0.95 0.413 1.688 0.65 2.263 0.838 0.95 0.3 1.813 0.263 2.5 0.163 0.763-0.113 2.363-0.963 2.7-1.9 0.338-0.925 0.338-1.725 0.238-1.9-0.1-0.188-0.363-0.275-0.763-0.475z"/>
+                </svg>
+                Fale Conosco
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Rub Clean - Todos os direitos reservados.</p>
+        <p>16 Anos de Excelência em Limpeza Pós-Obra e Escritórios</p>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/5548999720290?text=Olá! Gostaria de solicitar um orçamento para serviços de limpeza." class="whatsapp-float" target="_blank">
+        <svg width="35" height="35" viewBox="0 0 32 32" fill="currentColor">
+            <path d="M16 0c-8.837 0-16 7.163-16 16 0 2.825 0.737 5.607 2.137 8.048l-2.137 7.952 8.188-2.113c2.35 1.288 5.013 1.963 7.812 1.963 8.837 0 16-7.163 16-16s-7.163-16-16-16zM16 29.25c-2.444 0-4.838-0.662-6.912-1.912l-0.512-0.3-5.037 1.3 1.325-4.912-0.35-0.538c-1.375-2.138-2.1-4.6-2.1-7.138 0-7.313 5.95-13.263 13.263-13.263s13.263 5.95 13.263 13.263-5.95 13.5-13.263 13.5zM23.537 19.488c-0.4-0.2-2.363-1.163-2.737-1.3-0.363-0.125-0.625-0.188-0.888 0.2-0.263 0.4-1 1.3-1.238 1.563-0.225 0.263-0.463 0.3-0.863 0.1-0.4-0.2-1.688-0.625-3.213-1.988-1.188-1.063-1.988-2.375-2.213-2.775-0.225-0.4-0.025-0.613 0.175-0.813 0.188-0.188 0.4-0.488 0.6-0.738 0.2-0.238 0.263-0.413 0.4-0.688 0.138-0.263 0.063-0.5-0.025-0.7-0.088-0.2-0.888-2.138-1.213-2.925-0.325-0.775-0.65-0.663-0.888-0.675-0.225-0.013-0.488-0.013-0.75-0.013s-0.7 0.1-1.063 0.5c-0.363 0.4-1.387 1.35-1.387 3.288s1.425 3.813 1.625 4.075c0.2 0.263 2.8 4.275 6.787 5.988 0.95 0.413 1.688 0.65 2.263 0.838 0.95 0.3 1.813 0.263 2.5 0.163 0.763-0.113 2.363-0.963 2.7-1.9 0.338-0.925 0.338-1.725 0.238-1.9-0.1-0.188-0.363-0.275-0.763-0.475z"/>
+        </svg>
+    </a>
+</body>
+</html>
